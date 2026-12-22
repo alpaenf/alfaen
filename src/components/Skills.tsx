@@ -1,6 +1,5 @@
 'use client';
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import { useLanguage } from '../context/LanguageContext';
 import {
@@ -36,23 +35,12 @@ const VSCodeOfficialIcon = () => (
   </svg>
 );
 
-// ─── Antigravity (Google AGY) Custom Futuristic Vector Logo ───
+// Brand-aligned monochrome/red Antigravity mark (replaces blue-purple default gradient)
 const AntigravityIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-10 sm:h-10" fill="none">
-    <circle cx="12" cy="12" r="9.5" stroke="url(#agyGrad)" strokeWidth="1.8" strokeDasharray="3 1.5" />
-    <circle cx="12" cy="12" r="4.5" fill="url(#agyCore)" />
-    <path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5" stroke="url(#agyGrad)" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M5.5 5.5L7.5 7.5M16.5 16.5L18.5 18.5M18.5 5.5L16.5 7.5M7.5 16.5L5.5 18.5" stroke="url(#agyGrad)" strokeWidth="1.5" strokeLinecap="round" />
-    <defs>
-      <linearGradient id="agyGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#38BDF8" />
-        <stop offset="1" stopColor="#A855F7" />
-      </linearGradient>
-      <linearGradient id="agyCore" x1="7.5" y1="7.5" x2="16.5" y2="16.5" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#06B6D4" />
-        <stop offset="1" stopColor="#6366F1" />
-      </linearGradient>
-    </defs>
+  <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="1.6" strokeDasharray="3 2" />
+    <circle cx="12" cy="12" r="4" className="fill-red-600 dark:fill-red-400" />
+    <path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
 
@@ -186,55 +174,30 @@ const toolSkills: SkillItem[] = [
   },
 ];
 
-// ─── Glassmorphic Squircle App Icon Tile ───
+// Solid accessible skill tile with always-visible label for touch and keyboard users
 const SquircleTile = ({ item, index }: { item: SkillItem; index: number }) => {
-  const [hovered, setHovered] = useState(false);
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.9 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.35, delay: index * 0.03, ease: 'easeOut' }}
-      whileHover={{ y: -6, scale: 1.08 }}
-      whileTap={{ scale: 0.95 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative flex flex-col items-center group cursor-pointer select-none"
+      transition={{ duration: 0.3, delay: index * 0.025, ease: 'easeOut' }}
+      className="flex flex-col items-center gap-2 w-20 sm:w-24 select-none"
     >
-      {/* 3D Glassmorphic Squircle Container */}
-      <div 
-        className={`w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-2xl md:rounded-[1.35rem] ${
-          item.bg 
-            ? `${item.bg} shadow-md shadow-slate-300/40 dark:shadow-black/40` 
-            : 'bg-white/70 dark:bg-[#0c101d]/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-200/50 dark:shadow-black/40 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-white/90 dark:hover:bg-[#121624]'
-        } transition-all duration-300 p-2.5 sm:p-3.5 md:p-4 flex items-center justify-center relative overflow-hidden`}
+      <div
+        className={`w-14 h-14 sm:w-16 sm:h-16 md:w-[4.5rem] md:h-[4.5rem] rounded-2xl ${
+          item.bg
+            ? `${item.bg} border border-black/10 dark:border-white/10`
+            : 'bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
+        } transition-colors duration-200 p-2.5 sm:p-3 flex items-center justify-center`}
       >
-        {/* Subtle top inner bevel highlight */}
-        {!item.bg && (
-          <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/80 dark:via-white/20 to-transparent pointer-events-none" />
-        )}
-
-        {/* Official Vector Icon */}
-        <div className="relative z-10 flex items-center justify-center w-full h-full">
+        <div className="flex items-center justify-center w-full h-full">
           {item.icon}
         </div>
       </div>
-
-      {/* Floating Hover Name Tooltip */}
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.9 }}
-            transition={{ duration: 0.15 }}
-            className="absolute -bottom-9 z-30 px-3 py-1 rounded-md bg-slate-900/95 dark:bg-slate-800/95 border border-slate-700 text-white text-xs font-semibold tracking-tight whitespace-nowrap shadow-2xl pointer-events-none"
-          >
-            {item.name}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <span className="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300 text-center leading-tight">
+        {item.name}
+      </span>
     </motion.div>
   );
 };

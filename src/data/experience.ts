@@ -165,55 +165,5 @@ export const experiences: ExperienceItem[] = [
     ],
     photos: ['/experience/hmif.png'],
     accent: 'from-blue-600 via-indigo-600 to-amber-500',
-  },
-
-  // ─── BOOTCAMP EXPERIENCES ───
-  {
-    slug: 'frontend-web-development-bootcamp',
-    type: 'bootcamp',
-    category: 'bootcamp',
-    role: 'Frontend Web Development Intensive Trainee',
-    roleId: 'Peserta Intensif Frontend Web Development',
-    company: 'Intensive Tech Bootcamp',
-    companyId: 'Intensive Tech Bootcamp',
-    icon: 'code',
-    period: 'Aug 2023 – Dec 2023',
-    periodId: 'Agu 2023 – Des 2023',
-    points: [
-      'Completed 400+ hours of intensive hands-on curriculum covering modern HTML5, CSS3, JavaScript ES6+, React, Next.js, and Tailwind CSS.',
-      'Built production-ready capstone web applications with responsive design, dynamic state management, and external REST API integrations.',
-      'Practiced agile development methodologies, pair programming, and continuous integration using Git & GitHub.'
-    ],
-    pointsId: [
-      'Menyelesaikan 400+ jam kurikulum praktis mencakup HTML5 modern, CSS3, JavaScript ES6+, React, Next.js, dan Tailwind CSS.',
-      'Membangun aplikasi web capstone siap produksi dengan desain responsif, state management dinamis, dan integrasi REST API eksternal.',
-      'Menerapkan metodologi pengembangan agile, pair programming, dan continuous integration menggunakan Git & GitHub.'
-    ],
-    photos: [],
-    accent: 'from-cyan-500 to-blue-600',
-  },
-  {
-    slug: 'fullstack-web-developer-bootcamp',
-    type: 'bootcamp',
-    category: 'bootcamp',
-    role: 'Full-Stack Web Development Specialization',
-    roleId: 'Spesialisasi Full-Stack Web Development',
-    company: 'Digital Skills Accelerator Program',
-    companyId: 'Program Akselerator Keterampilan Digital',
-    icon: 'terminal',
-    period: 'Feb 2023 – Jun 2023',
-    periodId: 'Feb 2023 – Jun 2023',
-    points: [
-      'Engineered full-stack scalable web solutions using React, Node.js, Express, and relational database management (MySQL/PostgreSQL).',
-      'Implemented secure user authentication (JWT/OAuth), role-based authorization, and robust API endpoints with automated unit testing.',
-      'Collaborated on group sprint projects with sprint planning, daily standups, and structured code review workflows.'
-    ],
-    pointsId: [
-      'Merancang solusi web full-stack terukur menggunakan React, Node.js, Express, dan pengelolaan database relasional (MySQL/PostgreSQL).',
-      'Mengimplementasikan autentikasi pengguna aman (JWT/OAuth), otorisasi berbasis peran, dan endpoint API yang handal.',
-      'Berkolaborasi dalam sprint proyek kelompok dengan perencanaan sprint terstruktur, daily standup, dan code review.'
-    ],
-    photos: [],
-    accent: 'from-emerald-500 to-teal-600',
   }
 ];

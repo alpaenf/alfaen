@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import SectionHeading from './SectionHeading';
-import { ArrowUpRight, Globe, Smartphone, Palette, Cpu, Sparkles, Layers, ExternalLink, Github } from 'lucide-react';
+import { ArrowUpRight, Globe, Smartphone, Palette, Cpu, Code2, ExternalLink, Github } from 'lucide-react';
 import { projects, Project } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -55,16 +55,16 @@ export default function Projects() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`relative px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 border overflow-hidden ${
+                className={`relative px-4 sm:px-5 py-2 sm:py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-200 flex items-center gap-2 border overflow-hidden ${
                   isActive
-                    ? 'text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-md shadow-slate-900/15'
-                    : 'border-slate-300 dark:border-slate-700/80 bg-slate-100/90 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800'
+                    ? 'text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                    : 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeProjectCategory"
-                    className="absolute inset-0 rounded-full bg-slate-900 dark:bg-white z-0"
+                    className="absolute inset-0 rounded-xl bg-slate-900 dark:bg-white z-0"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -87,21 +87,21 @@ export default function Projects() {
             transition={{ duration: 0.35 }}
             className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
           >
-            {filteredProjects.map((project, index) => {
+            {filteredProjects.length > 0 ? filteredProjects.map((project, index) => {
               const descriptionText = language === 'id' ? (project.descriptionId || project.description) : project.description;
 
               return (
                 <motion.div
                   key={project.slug}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="group bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-lg shadow-slate-200/50 dark:shadow-black/40 hover:border-slate-400 dark:hover:border-slate-600 transition-all duration-300 flex flex-col justify-between"
+                  transition={{ duration: 0.4, delay: index * 0.06 }}
+                  className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 hover:border-slate-400 dark:hover:border-slate-600 transition-colors duration-200 flex flex-col justify-between"
                 >
                   <div>
                     {/* Top Preview Banner Container */}
-                    <div className="relative h-56 sm:h-64 md:h-72 w-full rounded-2xl overflow-hidden mb-6 bg-slate-950 border border-slate-800/80 flex items-center justify-center">
+                    <div className="relative h-56 sm:h-64 md:h-68 w-full rounded-xl overflow-hidden mb-5 bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
                       {project.image ? (
                         <div className="relative w-full h-full">
                           <Image
@@ -113,54 +113,33 @@ export default function Projects() {
                           />
                         </div>
                       ) : (
-                        /* Styled Modern App UI Mockup Banner */
-                        <div className="relative w-full h-full bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 p-5 flex flex-col justify-between overflow-hidden">
-                          {/* Background Ambient Glow */}
-                          <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${project.accent} blur-3xl opacity-20 rounded-full`} />
+                        /* Honest typographic cover plate when no screenshot exists yet */
+                        <div className="relative w-full h-full bg-slate-900 p-6 flex flex-col justify-between">
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="text-[11px] font-semibold text-slate-300 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700">
+                              {project.category}
+                            </span>
+                            <Code2 className="w-5 h-5 text-red-400 shrink-0" aria-hidden="true" />
+                          </div>
 
-                          {/* Top Mockup Browser Header */}
-                          <div className="relative z-10 flex items-center justify-between">
-                            <div className="flex gap-1.5">
-                              <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                              <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                            </div>
-                            <span className="text-[10px] font-mono text-slate-400 bg-slate-800/90 px-2.5 py-0.5 rounded-full border border-slate-700 max-w-[200px] truncate">
-                              {project.demoLink && project.demoLink !== '#' 
-                                ? project.demoLink.replace(/^https?:\/\//, '') 
+                          <div className="my-auto py-3">
+                            <p className="text-lg sm:text-xl font-bold text-white leading-snug line-clamp-2 mb-2">
+                              {project.title}
+                            </p>
+                            <p className="text-xs text-slate-400 truncate">
+                              {project.demoLink && project.demoLink !== '#'
+                                ? project.demoLink.replace(/^https?:\/\//, '')
                                 : project.repoLink.replace(/^https?:\/\//, '')}
-                            </span>
+                            </p>
                           </div>
 
-                          {/* Central App Card Preview Graphic */}
-                          <div className="relative z-10 my-auto p-4 rounded-xl bg-slate-900/90 border border-slate-800 backdrop-blur-sm">
-                            <div className="flex items-center gap-3 mb-3">
-                              <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${project.accent} flex items-center justify-center text-white shadow-sm`}>
-                                <Sparkles className="w-4 h-4" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className="h-2.5 w-24 bg-slate-700 rounded-full mb-1.5" />
-                                <p className="text-[11px] text-slate-400 truncate">
-                                  {project.title}
-                                </p>
-                              </div>
-                            </div>
-                            
-                            <div className="space-y-1.5">
-                              <div className="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div className={`h-full w-3/4 bg-gradient-to-r ${project.accent}`} />
-                              </div>
-                              <div className="h-2 w-1/2 bg-slate-800 rounded-full" />
-                            </div>
-                          </div>
-
-                          {/* Bottom Metric Pills Mockup */}
-                          <div className="relative z-10 flex items-center justify-between text-[10px] text-slate-400 pt-2 border-t border-slate-800/60">
-                            <span className="flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                              {project.demoLink && project.demoLink !== '#' ? 'Live Deployed' : 'Open Source'}
+                          <div className="flex items-center justify-between text-[11px] text-slate-300 pt-3 border-t border-slate-800">
+                            <span>
+                              {project.demoLink && project.demoLink !== '#'
+                                ? (language === 'id' ? 'Situs aktif' : 'Live site')
+                                : (language === 'id' ? 'Repositori sumber' : 'Source repository')}
                             </span>
-                            <span className="font-mono text-slate-400 font-medium">{project.tech[0]}</span>
+                            <span className="text-slate-400">{project.tech.slice(0, 2).join(' · ')}</span>
                           </div>
                         </div>
                       )}
@@ -230,18 +209,37 @@ export default function Projects() {
                   </div>
                 </motion.div>
               );
-            })}
+            }) : (
+              <div className="md:col-span-2 text-center py-14 px-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+                <p className="text-base font-semibold text-slate-900 dark:text-white mb-2">
+                  {language === 'id'
+                    ? 'Belum ada proyek di kategori ini.'
+                    : 'No projects published in this category yet.'}
+                </p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
+                  {language === 'id'
+                    ? 'Proyek pengembangan web, mobile, dan desain UI/UX tersedia pada tab lainnya.'
+                    : 'Web development, mobile, and UI/UX projects are available in the other tabs.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory('Web Development')}
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
+                >
+                  {language === 'id' ? 'Lihat Pengembangan Web' : 'Browse Web Development'}
+                </button>
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
 
         {/* View All Projects Page Button */}
-        <div className="mt-16 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-red-600 hover:text-red-600 dark:hover:border-red-500 dark:hover:text-red-400 hover:scale-105 transition-all shadow-sm"
+            className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-red-600 hover:text-red-600 dark:hover:border-red-400 dark:hover:text-red-400 transition-colors"
           >
-            {language === 'id' ? 'Lihat Semua Proyek Lengkap' : 'View All Projects Portfolio'}
-            <ArrowUpRight className="w-4 h-4" />
+            {language === 'id' ? 'Lihat Semua Proyek' : 'View All Projects'}
           </Link>
         </div>
 

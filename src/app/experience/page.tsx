@@ -53,7 +53,7 @@ export default function ExperiencePage() {
         </Link>
 
         <h1 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-16 tracking-tight">
-          Perjalanan <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500">Karir, Organisasi & Bootcamp</span>
+          Perjalanan <span className="text-red-600 dark:text-red-400">Karir & Organisasi</span>
         </h1>
 
         <div className="space-y-12 relative before:absolute before:inset-0 before:left-[19px] md:before:left-[23px] before:w-[2px] before:bg-gradient-to-b before:from-red-200 dark:before:from-red-900/50 before:to-transparent before:-z-10">

@@ -4,16 +4,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import SectionHeading from './SectionHeading';
-import { 
-  Award, 
-  ArrowRight, 
-  ChevronLeft, 
-  ChevronRight, 
-  Trophy, 
-  BadgeCheck, 
-  GraduationCap, 
+import {
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  Trophy,
+  BadgeCheck,
+  GraduationCap,
   Users,
-  Sparkles,
+  LayoutGrid,
   Calendar,
   Building2
 } from 'lucide-react';
@@ -34,10 +33,10 @@ export default function Certificates() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const categories = [
-    { 
-      id: 'all', 
-      label: language === 'id' ? 'Semua Sertifikat' : 'All Certificates', 
-      icon: Sparkles 
+    {
+      id: 'all',
+      label: language === 'id' ? 'Semua Sertifikat' : 'All Certificates',
+      icon: LayoutGrid
     },
     { 
       id: 'lomba', 
@@ -106,16 +105,16 @@ export default function Certificates() {
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`relative px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 border overflow-hidden ${
+                className={`relative px-4 sm:px-5 py-2 sm:py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-200 flex items-center gap-2 border overflow-hidden ${
                   isActive
-                    ? 'text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-md shadow-slate-900/15'
-                    : 'border-slate-300 dark:border-slate-700/80 bg-slate-100/90 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800'
+                    ? 'text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                    : 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeCertCategory"
-                    className="absolute inset-0 rounded-full bg-slate-900 dark:bg-white z-0"
+                    className="absolute inset-0 rounded-xl bg-slate-900 dark:bg-white z-0"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -154,67 +153,64 @@ export default function Certificates() {
                       opacity: offset > 3 ? 0 : 1 - behindCount * 0.12,
                     }}
                     transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-                    className="absolute w-[330px] sm:w-[410px] md:w-[450px] h-[240px] sm:h-[285px] md:h-[305px]"
-                    onClick={isActive ? goNext : undefined}
+                    className="absolute w-[310px] sm:w-[410px] md:w-[450px] h-[230px] sm:h-[285px] md:h-[305px]"
                   >
-                    <div
-                      className={`w-full h-full rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col justify-between ${
-                        isActive
-                          ? 'border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-900/90 backdrop-blur-xl shadow-2xl shadow-slate-300/60 dark:shadow-black/70 cursor-pointer scale-100 ring-2 ring-red-500/20'
-                          : 'border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/80 backdrop-blur-md shadow-lg shadow-slate-200/50 dark:shadow-black/40'
-                      }`}
-                    >
-                      {cert.image ? (
-                        <div className="relative w-full h-full">
-                          <Image
-                            src={cert.image}
-                            alt={cert.title}
-                            fill
-                            sizes="(max-width: 640px) 330px, (max-width: 768px) 420px, 460px"
-                            className="object-cover"
-                            priority={isActive}
-                          />
-                        </div>
-                      ) : (
-                        /* Styled Glassmorphic Certificate Badge Graphic */
-                        <div className="relative w-full h-full p-6 sm:p-7 flex flex-col justify-between overflow-hidden bg-white/80 dark:bg-slate-900/90 backdrop-blur-xl text-slate-900 dark:text-white transition-colors duration-300">
-                          <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${cert.accent} blur-3xl opacity-20 dark:opacity-25 rounded-full pointer-events-none`} />
-                          <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${cert.accent}`} />
-                          
-                          {/* Top Tag & Icon */}
-                          <div className="relative z-10 flex items-center justify-between">
-                            <span className="text-xs uppercase font-bold tracking-wider px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
-                              {cert.date}
-                            </span>
-                            <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${cert.accent} flex items-center justify-center text-white shadow-md`}>
-                              <Award className="w-5 h-5" />
+                    {isActive ? (
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        aria-label={language === 'id' ? `Tampilkan sertifikat berikutnya setelah ${cert.title}` : `Show next certificate after ${cert.title}`}
+                        className="w-full h-full text-left rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-xl shadow-slate-300/40 dark:shadow-black/60 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                      >
+                        {cert.image ? (
+                          <div className="relative w-full h-full">
+                            <Image
+                              src={cert.image}
+                              alt={cert.title}
+                              fill
+                              sizes="(max-width: 640px) 310px, (max-width: 768px) 410px, 450px"
+                              className="object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <div className="relative w-full h-full p-6 sm:p-7 flex flex-col justify-between overflow-hidden bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-red-600 dark:bg-red-500" />
+                            <div className="relative z-10 flex items-center justify-between">
+                              <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                                {cert.date}
+                              </span>
+                              <div className="w-9 h-9 rounded-xl bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center">
+                                <Award className="w-5 h-5" aria-hidden="true" />
+                              </div>
+                            </div>
+                            <div className="relative z-10 my-auto py-2">
+                              <h4 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 tracking-tight">
+                                {cert.title}
+                              </h4>
+                              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 truncate flex items-center gap-2 font-medium">
+                                <Building2 className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
+                                {cert.issuer}
+                              </p>
+                            </div>
+                            <div className="relative z-10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-200 dark:border-slate-800">
+                              <span>
+                                {cert.verifyLink && cert.verifyLink !== '#'
+                                  ? (language === 'id' ? 'Tautan verifikasi tersedia' : 'Verification link available')
+                                  : (language === 'id' ? 'Arsip sertifikat' : 'Certificate record')}
+                              </span>
+                              <span className="text-red-600 dark:text-red-400 font-semibold">
+                                {language === 'id' ? 'Berikutnya' : 'Next'}
+                              </span>
                             </div>
                           </div>
-
-                          {/* Center Content */}
-                          <div className="relative z-10 my-auto py-2">
-                            <h4 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 tracking-tight">
-                              {cert.title}
-                            </h4>
-                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 truncate flex items-center gap-2 font-medium">
-                              <Building2 className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
-                              {cert.issuer}
-                            </p>
-                          </div>
-
-                          {/* Bottom Hint */}
-                          <div className="relative z-10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
-                            <span className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                              Official Verified
-                            </span>
-                            <span className="text-red-600 dark:text-red-400 font-semibold hover:underline flex items-center gap-1">
-                              Click to flip ↻
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
+                        )}
+                      </button>
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="w-full h-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 shadow-md shadow-slate-200/40 dark:shadow-black/40"
+                      />
+                    )}
                   </motion.div>
                 );
               })}
@@ -233,11 +229,11 @@ export default function Certificates() {
                     className="w-full"
                   >
                     {/* Accent Line */}
-                    <div className={`h-1.5 w-16 rounded-full bg-gradient-to-r ${currentCert.accent} mb-4`} />
+                    <div className="h-1 w-14 rounded-full bg-red-600 dark:bg-red-500 mb-4" />
 
-                    {/* Date Badge */}
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 dark:text-slate-400 mb-2">
-                      <Calendar className="w-3.5 h-3.5" />
+                    {/* Date */}
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{currentCert.date}</span>
                     </div>
 
@@ -247,23 +243,22 @@ export default function Certificates() {
                     </h3>
 
                     {/* Issuer */}
-                    <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mb-4 flex items-center gap-1.5">
-                      <Building2 className="w-4 h-4 text-red-500 shrink-0" />
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mb-4 flex items-center gap-1.5">
+                      <Building2 className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
                       {currentCert.issuer}
                     </p>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-light">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                       {language === 'id' ? (currentCert.descriptionId || currentCert.description) : currentCert.description}
                     </p>
 
                     {/* Action Detail Link */}
                     <Link
                       href={`/certificates/${currentCert.slug}`}
-                      className="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/30 text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border border-slate-200 dark:border-slate-700 hover:border-red-400 shadow-sm"
+                      className="min-h-[44px] inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/30 text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors border border-slate-300 dark:border-slate-600 hover:border-red-600"
                     >
                       <span>{language === 'id' ? 'Lihat Detail Sertifikat' : 'View Certificate Detail'}</span>
-                      <ArrowRight className="w-4 h-4" />
                     </Link>
                   </motion.div>
                 </AnimatePresence>
@@ -305,7 +300,7 @@ export default function Certificates() {
                     </button>
                   </div>
 
-                  <p className="text-xs text-slate-400 dark:text-slate-500 font-mono">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium tabular-nums">
                     {activeIndex + 1} / {filteredCertificates.length}
                   </p>
                 </div>
@@ -314,19 +309,18 @@ export default function Certificates() {
             )}
           </div>
         ) : (
-          <div className="text-center py-12 text-slate-500 dark:text-slate-400">
+          <div className="text-center py-12 text-slate-600 dark:text-slate-300">
             {language === 'id' ? 'Belum ada sertifikat di kategori ini.' : 'No certificates found in this category.'}
           </div>
         )}
 
         {/* ── View All Certificates Page Link ── */}
-        <div className="mt-16 text-center">
+        <div className="mt-14 text-center">
           <Link
             href="/certificates"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-red-600 hover:text-red-600 dark:hover:border-red-500 dark:hover:text-red-400 hover:scale-105 transition-all shadow-sm"
+            className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-red-600 hover:text-red-600 dark:hover:border-red-400 dark:hover:text-red-400 transition-colors"
           >
-            <span>{language === 'id' ? 'Lihat Semua Daftar Sertifikat' : 'View All Certificates Catalog'}</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{language === 'id' ? 'Lihat Semua Sertifikat' : 'View All Certificates'}</span>
           </Link>
         </div>
 

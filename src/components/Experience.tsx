@@ -4,16 +4,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import SectionHeading from './SectionHeading';
-import { 
-  FlaskConical, 
-  Building2, 
-  Users, 
-  Terminal, 
-  Code2, 
-  Briefcase, 
+import {
+  FlaskConical,
+  Building2,
+  Users,
+  Terminal,
+  Code2,
+  Briefcase,
   ArrowRight,
-  Sparkles,
-  GraduationCap,
+  LayoutGrid,
   ShieldCheck
 } from 'lucide-react';
 import { experiences } from '../data/experience';
@@ -21,28 +20,23 @@ import { useLanguage } from '../context/LanguageContext';
 
 export default function Experience() {
   const { language, t } = useLanguage();
-  const [activeCategory, setActiveCategory] = useState<'all' | 'professional' | 'organizational' | 'bootcamp'>('professional');
+  const [activeCategory, setActiveCategory] = useState<'all' | 'professional' | 'organizational'>('professional');
 
   const categories = [
-    { 
-      id: 'professional', 
-      label: language === 'id' ? 'Pengalaman Profesional' : 'Professional Experiences', 
-      icon: Briefcase 
+    {
+      id: 'professional',
+      label: language === 'id' ? 'Pengalaman Profesional' : 'Professional Experiences',
+      icon: Briefcase
     },
-    { 
-      id: 'organizational', 
-      label: language === 'id' ? 'Pengalaman Organisasi' : 'Organizational Experiences', 
-      icon: Users 
+    {
+      id: 'organizational',
+      label: language === 'id' ? 'Pengalaman Organisasi' : 'Organizational Experiences',
+      icon: Users
     },
-    { 
-      id: 'bootcamp', 
-      label: language === 'id' ? 'Bootcamp & Pelatihan' : 'Bootcamp', 
-      icon: GraduationCap 
-    },
-    { 
-      id: 'all', 
-      label: language === 'id' ? 'Semua Pengalaman' : 'All Experiences', 
-      icon: Sparkles 
+    {
+      id: 'all',
+      label: language === 'id' ? 'Semua Pengalaman' : 'All Experiences',
+      icon: LayoutGrid
     },
   ] as const;
 
@@ -52,46 +46,27 @@ export default function Experience() {
   });
 
   const getIcon = (iconName: string) => {
+    const cls = 'w-6 h-6 text-slate-700 dark:text-slate-200';
     switch (iconName) {
       case 'flask':
-        return <FlaskConical className="w-6 h-6 text-blue-500 dark:text-blue-400" />;
+        return <FlaskConical className={cls} aria-hidden="true" />;
       case 'terminal':
-        return <Terminal className="w-6 h-6 text-cyan-500 dark:text-cyan-400" />;
+        return <Terminal className={cls} aria-hidden="true" />;
       case 'code':
-        return <Code2 className="w-6 h-6 text-emerald-500 dark:text-emerald-400" />;
+        return <Code2 className={cls} aria-hidden="true" />;
       case 'building':
-        return <Building2 className="w-6 h-6 text-amber-500 dark:text-amber-400" />;
+        return <Building2 className={cls} aria-hidden="true" />;
       case 'users':
-        return <Users className="w-6 h-6 text-blue-500 dark:text-cyan-400" />;
+        return <Users className={cls} aria-hidden="true" />;
       case 'shield':
-        return <ShieldCheck className="w-6 h-6 text-orange-500 dark:text-orange-400" />;
-      case 'graduation':
-        return <GraduationCap className="w-6 h-6 text-yellow-500 dark:text-yellow-400" />;
+        return <ShieldCheck className={cls} aria-hidden="true" />;
       default:
-        return <Briefcase className="w-6 h-6 text-red-500 dark:text-red-400" />;
+        return <Briefcase className="w-6 h-6 text-red-600 dark:text-red-400" aria-hidden="true" />;
     }
   };
 
-  const getIconContainerStyle = (iconName: string) => {
-    switch (iconName) {
-      case 'flask':
-        return 'bg-blue-500/10 border-blue-500/30 text-blue-500';
-      case 'terminal':
-        return 'bg-cyan-500/10 border-cyan-500/30 text-cyan-500';
-      case 'code':
-        return 'bg-emerald-500/10 border-emerald-500/30 text-emerald-500';
-      case 'building':
-        return 'bg-amber-500/10 border-amber-500/30 text-amber-500';
-      case 'users':
-        return 'bg-blue-500/10 border-blue-500/30 text-blue-500';
-      case 'shield':
-        return 'bg-orange-500/10 border-orange-500/30 text-orange-500';
-      case 'graduation':
-        return 'bg-yellow-500/10 border-yellow-500/30 text-yellow-500';
-      default:
-        return 'bg-red-500/10 border-red-500/30 text-red-500';
-    }
-  };
+  const getIconContainerStyle = () =>
+    'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
 
   return (
     <section id="experience" className="py-24 md:py-32 bg-white dark:bg-slate-900 overflow-hidden relative">
@@ -109,16 +84,16 @@ export default function Experience() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`relative px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 border overflow-hidden ${
+                className={`relative px-4 sm:px-5 py-2 sm:py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-200 flex items-center gap-2 border overflow-hidden ${
                   isActive
-                    ? 'text-white border-transparent shadow-md shadow-red-500/25'
-                    : 'text-slate-700 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700/60'
+                    ? 'text-white border-transparent'
+                    : 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border-slate-300 dark:border-slate-700'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeCategoryPill"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-red-600 to-rose-600 z-0"
+                    className="absolute inset-0 rounded-xl bg-red-600 z-0"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -136,14 +111,12 @@ export default function Experience() {
           <h3 className="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-200 tracking-tight">
             {activeCategory === 'professional' && (language === 'id' ? 'Pengalaman Profesional' : 'Professional Experiences')}
             {activeCategory === 'organizational' && (language === 'id' ? 'Pengalaman Organisasi' : 'Organizational Experiences')}
-            {activeCategory === 'bootcamp' && (language === 'id' ? 'Bootcamp & Pelatihan' : 'Bootcamp & Training')}
             {activeCategory === 'all' && (language === 'id' ? 'Semua Pengalaman' : 'All Experiences')}
           </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            {activeCategory === 'professional' && (language === 'id' ? 'Peran sebagai Pengembang Software, Engineer & Asisten Laboratorium' : 'Roles as Software Developer, Engineer & Laboratory Assistant')}
-            {activeCategory === 'organizational' && (language === 'id' ? 'Kepemimpinan dan kontribusi aktif di komunitas mahasiswa & developer' : 'Leadership and active contributions in student & developer communities')}
-            {activeCategory === 'bootcamp' && (language === 'id' ? 'Pelatihan teknis intensif, spesialisasi keahlian & proyek capstone terverifikasi' : 'Intensive technical training, skill specializations & verified capstone projects')}
-            {activeCategory === 'all' && (language === 'id' ? 'Perjalanan lengkap mencakup pencapaian profesional, organisasi, dan teknis' : 'Comprehensive journey across professional, organizational, and technical milestones')}
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            {activeCategory === 'professional' && (language === 'id' ? 'Peran magang, kewirausahaan, dan dukungan teknis sistem informasi' : 'Internships, entrepreneurship, and IT systems roles')}
+            {activeCategory === 'organizational' && (language === 'id' ? 'Kepemimpinan dan kontribusi di Himpunan Mahasiswa Informatika' : 'Leadership and contributions at the Informatics Student Association')}
+            {activeCategory === 'all' && (language === 'id' ? 'Ringkasan pengalaman profesional dan organisasi' : 'Overview of professional and organizational roles')}
           </p>
         </div>
 
@@ -194,7 +167,7 @@ export default function Experience() {
 
                         {/* Card Header: Icon/Logo + Role Title + Company */}
                         <div className="flex items-start gap-4 mb-5">
-                          <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-1 ${item.logo ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700' : getIconContainerStyle(item.icon || 'flask')}`}>
+                          <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 overflow-hidden p-1 ${item.logo ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700' : getIconContainerStyle()}`}>
                             {item.logo ? (
                               <div className="relative w-full h-full">
                                 <Image
@@ -283,13 +256,12 @@ export default function Experience() {
         </div>
 
         {/* View All Page Footer Button */}
-        <div className="mt-16 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <Link
             href="/experience"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-red-600 hover:text-red-600 dark:hover:border-red-500 dark:hover:text-red-400 hover:scale-105 transition-all shadow-sm"
+            className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-red-600 hover:text-red-600 dark:hover:border-red-400 dark:hover:text-red-400 transition-colors"
           >
-            Lihat Semua Pengalaman Lengkap
-            <ArrowRight className="w-4 h-4" />
+            {language === 'id' ? 'Lihat Semua Pengalaman' : 'View All Experiences'}
           </Link>
         </div>
 

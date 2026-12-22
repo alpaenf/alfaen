@@ -90,7 +90,7 @@ export default function Contact() {
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
                       Email Address
                     </span>
                     <a 
@@ -127,7 +127,7 @@ export default function Contact() {
                 </svg>
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
                   WhatsApp Direct
                 </span>
                 <span className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#25D366] transition-colors">
@@ -142,7 +142,7 @@ export default function Contact() {
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
                   {language === 'id' ? 'Lokasi' : 'Location'}
                 </span>
                 <span className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200">
@@ -173,62 +173,66 @@ export default function Contact() {
                 <div className="grid sm:grid-cols-2 gap-5">
                   {/* Name Input */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                      {language === 'id' ? 'Nama Anda' : 'Your Name'} <span className="text-red-500">*</span>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                      {language === 'id' ? 'Nama Anda' : 'Your Name'} <span className="text-red-600 dark:text-red-400">*</span>
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder={language === 'id' ? 'cth. John Doe' : 'e.g. John Doe'}
-                      className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all"
+                      placeholder={language === 'id' ? 'Nama lengkap Anda' : 'Your full name'}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:border-red-600 transition-colors"
                     />
                   </div>
 
                   {/* Email Input */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                      {language === 'id' ? 'Email Anda' : 'Your Email'} <span className="text-red-500">*</span>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                      {language === 'id' ? 'Email Anda' : 'Your Email'} <span className="text-red-600 dark:text-red-400">*</span>
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder={language === 'id' ? 'cth. nama@domain.com' : 'e.g. name@domain.com'}
-                      className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all"
+                      placeholder="nama@domain.com"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:border-red-600 transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Subject Input */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                    {language === 'id' ? 'Subjek / Perihal' : 'Subject'} <span className="text-red-500">*</span>
+                  <label htmlFor="contact-subject" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                    {language === 'id' ? 'Subjek / Perihal' : 'Subject'} <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder={language === 'id' ? 'cth. Tawaran Proyek Web Development' : 'e.g. Web Development Project Proposal'}
-                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all"
+                    placeholder={language === 'id' ? 'cth. Diskusi Pengembangan Web' : 'e.g. Web Development Inquiry'}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:border-red-600 transition-colors"
                   />
                 </div>
 
                 {/* Message Input */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                    {language === 'id' ? 'Pesan' : 'Message'} <span className="text-red-500">*</span>
+                  <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                    {language === 'id' ? 'Pesan' : 'Message'} <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={language === 'id' ? 'Tuliskan rincian pesan atau ide proyek Anda di sini...' : 'Write your message or project ideas here...'}
-                    className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all resize-none"
+                    placeholder={language === 'id' ? 'Tuliskan rincian pesan atau kebutuhan proyek Anda di sini...' : 'Write your message or project details here...'}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:border-red-600 transition-colors resize-none"
                   />
                 </div>
 
@@ -306,40 +310,12 @@ export default function Contact() {
               href="https://instagram.com/alpaenf_" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:border-red-500/40 transition-all duration-300 shadow-sm"
+              className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-600 transition-colors shadow-sm"
               aria-label="Instagram"
               title="Instagram"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-
-            {/* Facebook */}
-            <a 
-              href="https://facebook.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:border-red-500/40 transition-all duration-300 shadow-sm"
-              aria-label="Facebook"
-              title="Facebook"
-            >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-            </a>
-
-            {/* Threads */}
-            <a 
-              href="https://threads.net" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:border-red-500/40 transition-all duration-300 shadow-sm"
-              aria-label="Threads"
-              title="Threads"
-            >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.186 24C5.454 24 0 18.647 0 12.031 0 5.415 5.454.062 12.186.062c6.684 0 12.075 5.305 12.075 11.969 0 .546-.046 1.093-.138 1.639h-4.048c.092-.546.138-1.093.138-1.639 0-4.387-3.593-7.962-8.027-7.962-4.434 0-8.027 3.575-8.027 7.962 0 4.387 3.593 7.962 8.027 7.962 2.213 0 4.22-.89 5.688-2.333l2.846 2.846C18.665 22.565 15.602 24 12.186 24zm4.07-11.969c0 2.254-1.83 4.084-4.07 4.084-2.24 0-4.07-1.83-4.07-4.084 0-2.254 1.83-4.084 4.07-4.084 2.24 0 4.07 1.83 4.07 4.084z"/>
               </svg>
             </a>
 
